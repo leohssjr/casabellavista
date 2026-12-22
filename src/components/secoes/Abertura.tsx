@@ -23,25 +23,27 @@ export function Abertura() {
         <source media="(min-aspect-ratio: 1/1)" srcSet={desktop.srcSet} sizes="100vw" />
         <img {...celular} alt={larga.alt} className="size-full object-cover" />
       </picture>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#17110a]/85 via-[#17110a]/20 via-50% to-transparent" />
-      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#17110a]/55 to-transparent" />
+      {/* no celular a foto tem céu claro atrás do título: o véu sobe mais */}
+      <div className="absolute inset-0 bg-gradient-to-t from-noite/95 via-noite/70 via-55% to-noite/15 lg:from-noite/90 lg:via-noite/35 lg:to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-noite/75 to-transparent" />
+      <div className="pointer-events-none absolute inset-4 top-[5rem] hidden border border-ouro/35 lg:block" aria-hidden />
 
-      <div className="caixa relative pt-24 pb-8">
-        <h1 data-entrada className="max-w-4xl font-serif text-[clamp(2.75rem,6.4vw,5.75rem)] leading-[1.02] font-light tracking-[-0.015em] text-balance">
+      <div className="caixa relative pt-24 pb-9 [text-shadow:0_1px_18px_rgb(23_17_11/0.55)] lg:pb-12">
+        <h1 data-entrada className="max-w-4xl font-serif text-[clamp(2.625rem,6vw,5.25rem)] leading-[1.08] text-balance">
           Uma perspectiva extraordinária de Itacaré.
         </h1>
-        <p data-entrada className="mt-6 max-w-xl text-lg leading-relaxed font-light">
+        <p data-entrada className="mt-6 max-w-xl text-lg leading-relaxed">
           Residência privada nos Villas de São José, com piscina de frente para o mar e equipe de apoio.
         </p>
-        <div data-entrada className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Botao href="#consulta" variante="claro">
+        <div data-entrada className="mt-8 flex flex-col gap-3 [text-shadow:none] sm:flex-row">
+          <Botao href="#consulta" variante="ouro">
             Consultar disponibilidade
           </Botao>
           <Botao href="#residencia" variante="contorno">
             Descobrir a residência
           </Botao>
         </div>
-        <ul data-entrada className="mt-12 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-papel/30 pt-5 text-sm font-light md:flex md:justify-between">
+        <ul data-entrada className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-ouro/50 pt-5 text-[0.7rem] leading-relaxed tracking-[0.18em] uppercase md:flex md:justify-between">
           {dados.map((d) => (
             <li key={d}>{d}</li>
           ))}

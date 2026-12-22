@@ -27,7 +27,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-30 transition-colors duration-500 ${
-        solido ? 'bg-papel/95 text-tinta shadow-[0_1px_0_rgb(43_31_13/0.1)]' : 'text-papel'
+        solido ? 'bg-papel/95 text-tinta shadow-[0_1px_0_rgb(205_176_122/0.7)]' : 'text-papel'
       }`}
     >
       <div className="caixa flex h-[4.5rem] items-center justify-between gap-6">
@@ -35,7 +35,7 @@ export function Header() {
           <Monograma className="h-10 w-auto" />
           <span className="text-[0.8rem] tracking-[0.28em] uppercase">Casa Bella Vista</span>
         </Link>
-        <nav aria-label="Principal" className="hidden items-center gap-8 text-[0.95rem] font-light lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-7 text-[0.72rem] tracking-[0.2em] uppercase lg:flex">
           {navegacao.map((n) => (
             <Link key={n.href} href={n.href} className="underline-offset-8 hover:underline" aria-current={n.href === caminho ? 'page' : undefined}>
               {n.rotulo}
@@ -45,7 +45,7 @@ export function Header() {
         <Link href="/#consulta" className={`${classeBotao(solido ? 'cheio' : 'contorno')} !hidden !min-h-11 lg:!inline-flex`}>
           Consultar disponibilidade
         </Link>
-        <button type="button" className="-mr-2 p-2 text-[0.95rem] lg:hidden" onClick={() => menu.current?.showModal()}>
+        <button type="button" className="-mr-2 p-2 text-[0.72rem] tracking-[0.2em] uppercase lg:hidden" onClick={() => menu.current?.showModal()}>
           Menu
         </button>
       </div>

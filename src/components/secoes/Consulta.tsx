@@ -18,7 +18,7 @@ export function Consulta() {
           </div>
         </div>
         <div className="grade12 mt-[var(--secao)]">
-          <h3 className="font-serif text-3xl font-light lg:col-span-4">Antes de reservar</h3>
+          <h3 className="font-serif text-3xl lg:col-span-4">Antes de reservar</h3>
           <div className="lg:col-span-7 lg:col-start-6">
             {duvidas.map((d) => (
               <details key={d.pergunta} className="group border-b border-tinta/20">

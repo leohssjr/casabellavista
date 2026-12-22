@@ -1,3 +1,4 @@
+import { Ornamento } from '../ui/Titulo'
 import { Moldura } from '../ui/LinhaJustificada'
 
 export function Manifesto() {
@@ -9,6 +10,7 @@ export function Manifesto() {
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <h2 className="titulo">A mata em volta, o mar à frente.</h2>
+          <Ornamento className="mt-6" />
           <p className="texto mt-8">
             A Casa Bella Vista fica no alto, dentro do Condomínio Villa da Fonte, nos Villas de São José. Do hall de
             entrada já se vê o oceano, emoldurado pela porta de madeira.

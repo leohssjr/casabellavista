@@ -1,27 +1,29 @@
 import { avaliacoes } from '@/content/avaliacoes'
 import { links } from '@/content/links'
+import { Cabecalho } from '../ui/Titulo'
 
 export function Avaliacoes() {
   return (
-    <section className="border-t border-tinta/15">
+    <section className="bg-noite text-papel">
       <div className="caixa respiro">
-        <h2 className="titulo max-w-3xl">
-          Nota {avaliacoes.nota} no Airbnb, com {avaliacoes.total} avaliações
-        </h2>
-        <p className="texto mt-6">O anúncio tem o selo Preferido dos hóspedes.</p>
-        <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-[var(--vao)]">
+        <Cabecalho titulo={`Nota ${avaliacoes.nota} no Airbnb, com ${avaliacoes.total} avaliações`}>
+          O anúncio tem o selo Preferido dos hóspedes.
+        </Cabecalho>
+        <div className="grid gap-10 md:grid-cols-3 md:gap-[var(--vao)]">
           {avaliacoes.trechos.map((a) => (
-            <figure key={a.autor} className="flex flex-col justify-between gap-6 border-t border-tinta/30 pt-6 md:pr-8">
-              <blockquote className="font-serif text-2xl leading-snug font-light">“{a.texto}”</blockquote>
-              <figcaption className="text-sm font-light">
+            <figure key={a.autor} className="flex flex-col items-center justify-between gap-6 border-t border-ouro/40 pt-8 text-center md:px-6">
+              <blockquote className="font-serif text-2xl leading-snug">“{a.texto}”</blockquote>
+              <figcaption className="text-xs tracking-[0.2em] text-ouro uppercase">
                 {a.autor}, {a.quando}
               </figcaption>
             </figure>
           ))}
         </div>
-        <a href={links.airbnbAvaliacoes} target="_blank" rel="noopener noreferrer" className="mt-12 inline-block underline underline-offset-8">
-          Ler todas no Airbnb
-        </a>
+        <p className="mt-14 text-center">
+          <a href={links.airbnbAvaliacoes} target="_blank" rel="noopener noreferrer" className="underline decoration-ouro underline-offset-8">
+            Ler todas no Airbnb
+          </a>
+        </p>
       </div>
     </section>
   )

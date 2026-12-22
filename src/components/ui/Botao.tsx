@@ -2,13 +2,13 @@ import Link from 'next/link'
 import type { AnchorHTMLAttributes } from 'react'
 
 const estilos = {
-  cheio: 'bg-mar text-papel hover:bg-mar-escuro',
-  claro: 'bg-papel text-tinta hover:bg-areia',
+  cheio: 'bg-noite text-papel outline outline-1 -outline-offset-4 outline-ouro/55 hover:bg-tinta hover:outline-ouro',
+  ouro: 'bg-ouro text-noite hover:bg-[#dcc291]',
   contorno: 'border border-current/40 hover:border-current',
 } as const
 
 export const classeBotao = (v: keyof typeof estilos = 'cheio') =>
-  `inline-flex min-h-12 items-center justify-center px-7 text-[0.95rem] font-normal tracking-wide whitespace-nowrap transition-[background-color,border-color,transform] duration-300 active:translate-y-px ${estilos[v]}`
+  `inline-flex min-h-12 items-center justify-center px-7 text-[0.75rem] font-medium tracking-[0.2em] uppercase whitespace-nowrap transition-[background-color,border-color,transform] duration-300 active:translate-y-px ${estilos[v]}`
 
 export function Botao({
   href,

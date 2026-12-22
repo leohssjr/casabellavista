@@ -1,3 +1,4 @@
+import { Cabecalho } from '../ui/Titulo'
 import type { MidiaId } from '@/content/midia.gerado'
 import { Moldura } from '../ui/LinhaJustificada'
 
@@ -8,13 +9,9 @@ const comuns = ['Vista para o mar', 'Cama queen', 'Ar-condicionado silencioso', 
 export function Quartos() {
   return (
     <section id="quartos" className="caixa respiro">
-      <div className="mb-12 max-w-2xl">
-        <h2 className="titulo">Seis quartos para hóspedes</h2>
-        <p className="texto mt-6">
-          São quatro suítes e duas semissuítes, cada uma com cama queen e uma tela própria na cabeceira. Há ainda um
-          sofá-cama na sala.
-        </p>
-      </div>
+      <Cabecalho titulo="Seis quartos para hóspedes">
+          São quatro suítes e duas semissuítes, cada uma com cama queen e uma tela própria na cabeceira. Há ainda um sofá-cama na sala.
+        </Cabecalho>
       <div className="grid gap-[var(--vao)] sm:grid-cols-2 lg:grid-cols-3" data-grade-quartos>
         {quartos.map((id) => (
           <Moldura key={id} id={id} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />

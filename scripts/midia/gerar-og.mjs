@@ -22,25 +22,21 @@ const monograma = desenho('monograma')
 const svg = (d, cor, altura) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${d.viewBox}" height="${altura}" fill="${cor}"><g transform="${d.transform}">${d.paths.map((p) => `<path d="${p}"/>`).join('')}</g></svg>`
 
-const dados = async (arquivo, tipo) => `data:${tipo};base64,${(await ler(arquivo)).toString('base64')}`
-const boska = await dados('src/app/fonts/Boska-Light.woff2', 'font/woff2')
-
 const cartoes = [
   { nome: 'home', foto: 'mar-e-natureza/mirante', y: 62, assunto: '6 quartos com vista para o mar<br>Piscina panorâmica' },
   { nome: 'galeria', foto: 'arquitetura/entrada', y: 50, assunto: 'Galeria de fotos' },
 ]
 
 const html = (foto, y, assunto) => `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400&display=block" rel="stylesheet">
 <style>
-@font-face{font-family:Boska;src:url(${boska}) format('woff2')}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;position:relative;color:#f9f4f0;font-family:Jost,sans-serif}
 .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% ${y}%}
 .degrade{position:absolute;inset:0;background:linear-gradient(to top,rgba(23,17,10,.92) 0%,rgba(23,17,10,.62) 28%,rgba(23,17,10,0) 62%)}
 .faixa{position:absolute;left:60px;right:60px;bottom:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .marca{display:flex;align-items:center;gap:28px}
-.nome{font-family:Boska;font-size:58px;line-height:1;white-space:nowrap}
+.nome{font-family:Marcellus;font-size:58px;line-height:1;white-space:nowrap}
 .local{margin-top:12px;font-size:19px;letter-spacing:.34em;text-transform:uppercase}
 .assunto{font-weight:300;font-size:24px;line-height:1.4;text-align:right}
 .moldura{position:absolute;inset:24px;border:1px solid rgba(249,244,240,.4)}

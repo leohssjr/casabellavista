@@ -1,13 +1,5 @@
-import { Jost } from 'next/font/google'
-import localFont from 'next/font/local'
+import { Jost, Marcellus } from 'next/font/google'
 
-export const boska = localFont({
-  variable: '--fonte-boska',
-  display: 'swap',
-  src: [
-    { path: './fonts/Boska-Light.woff2', weight: '300', style: 'normal' },
-    { path: './fonts/Boska-LightItalic.woff2', weight: '300', style: 'italic' },
-  ],
-})
+export const marcellus = Marcellus({ subsets: ['latin'], variable: '--fonte-titulo', weight: '400', display: 'swap' })
 
 export const jost = Jost({ subsets: ['latin'], variable: '--fonte-jost', weight: ['300', '400', '500'], display: 'swap' })

@@ -1,3 +1,4 @@
+import { Cabecalho } from '../ui/Titulo'
 import { servicos } from '@/content/servicos'
 import { LinhaJustificada } from '../ui/LinhaJustificada'
 
@@ -5,13 +6,9 @@ export function Servicos() {
   return (
     <section id="servicos" className="bg-areia/45">
       <div className="caixa respiro">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="titulo">Gente cuidando da casa e da mesa</h2>
-          <p className="texto mt-6">
-            A cozinha é completa, com máquina de gelo, cervejeira, frigobar, lava-louças e cafeteira Nespresso. Do lado
-            de fora ficam a churrasqueira e a área de refeições.
-          </p>
-        </div>
+        <Cabecalho titulo="Gente cuidando da casa e da mesa">
+          A cozinha é completa, com máquina de gelo, cervejeira, frigobar, lava-louças e cafeteira Nespresso. Do lado de fora ficam a churrasqueira e a área de refeições.
+        </Cabecalho>
         <div className="linhas">
           <LinhaJustificada fotos={['mesa-e-cozinha']} />
           <LinhaJustificada fotos={['espaco-gourmet', 'bancada-com-frutas']} />
@@ -23,7 +20,7 @@ export function Servicos() {
               <dl className="mt-6 space-y-6">
                 {s.itens.map((i) => (
                   <div key={i.nome}>
-                    <dt className="font-serif text-3xl font-light">{i.nome}</dt>
+                    <dt className="font-serif text-3xl">{i.nome}</dt>
                     <dd className="mt-2 font-light">{i.detalhe}</dd>
                   </div>
                 ))}

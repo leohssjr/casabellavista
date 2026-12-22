@@ -7,8 +7,10 @@
   --color-madeira: #8a4f2a;
   --color-mata: #23382c;
   --color-mar: #1f4f5c;
-  --color-mar-escuro: #153a44;
-  --font-serif: var(--fonte-boska), 'Didot', Georgia, serif;
+  --color-mar-escuro: #12292f;
+  --color-noite: #17110b;
+  --color-ouro: #cdb07a;
+  --font-serif: var(--fonte-titulo), 'Trajan Pro', Georgia, serif;
   --font-sans: var(--fonte-jost), system-ui, sans-serif;
 }
 
@@ -20,7 +22,7 @@
   --vao: clamp(0.5rem, 1.1vw, 1rem);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 body { background: var(--color-papel); color: var(--color-tinta); font-family: var(--font-sans); overflow-x: clip; }
 ::selection { background: var(--color-mar); color: var(--color-papel); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -42,10 +44,9 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 @utility titulo {
   font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-size: clamp(2.125rem, 4.2vw, 3.625rem);
+  line-height: 1.14;
   text-wrap: balance;
 }
 @utility texto {
@@ -69,6 +70,53 @@ section[id] { scroll-margin-top: 4.5rem; }
   .linha { flex-wrap: nowrap; }
   .linha > *, .linha > [data-forma='v'] { flex: calc(var(--r) * 100) 1 0%; }
 }
+
+/* Assinatura: um fio dourado com um losango, sob os títulos. */
+.ornamento { display: flex; align-items: center; gap: 0.75rem; color: var(--color-ouro); }
+.ornamento::before, .ornamento::after { content: ''; width: 2.75rem; height: 1px; background: currentColor; }
+.ornamento > i { width: 6px; height: 6px; border: 1px solid currentColor; transform: rotate(45deg); }
+
+/* Pré-carregamento: duas folhas de porta de madeira que se abrem para a casa. */
+.cortina { position: fixed; inset: 0; z-index: 50; color: var(--color-ouro); animation: desistir 0s linear 9s forwards; }
+.cortina-folha {
+  position: absolute; top: 0; bottom: 0; width: 50.1%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(0 0 0 / 0.5) 46px 48px, rgb(255 214 160 / 0.05) 48px 49px),
+    linear-gradient(180deg, #24180e, #17110b 55%, #0f0b07);
+  transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1) 0.25s;
+}
+.cortina-folha:first-child { left: 0; box-shadow: inset -1px 0 0 rgb(205 176 122 / 0.55); }
+.cortina-folha:nth-child(2) { right: 0; box-shadow: inset 1px 0 0 rgb(205 176 122 / 0.55); }
+.cortina-centro {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+  background: radial-gradient(closest-side, rgb(23 17 11 / 0.96) 45%, transparent);
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+.cortina-marca { height: clamp(8rem, 22vh, 11rem); width: auto; overflow: visible; }
+.cortina-marca path {
+  stroke: currentColor; stroke-width: 90; stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0;
+  animation: tracar 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards, preencher 0.7s ease 1.2s forwards;
+}
+.cortina-horizonte {
+  width: min(18rem, 70vw); height: 1px; background: linear-gradient(90deg, transparent, currentColor, transparent);
+  animation: estender 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+.cortina-nome {
+  font-family: var(--font-serif); font-size: clamp(1.25rem, 5vw, 1.75rem); letter-spacing: 0.34em; margin-right: -0.34em;
+  text-transform: uppercase; color: var(--color-papel); white-space: nowrap;
+  animation: revelar-nome 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+}
+.cortina-local { font-size: 0.75rem; letter-spacing: 0.5em; margin-right: -0.5em; text-transform: uppercase; animation: surgir 0.9s ease 1.15s both; }
+.cortina[data-saindo] { pointer-events: none; }
+.cortina[data-saindo] .cortina-centro { opacity: 0; transform: scale(1.04); }
+.cortina[data-saindo] .cortina-folha:first-child { transform: translateX(-101%); }
+.cortina[data-saindo] .cortina-folha:nth-child(2) { transform: translateX(101%); }
+html:has(.cortina:not([data-saindo])) :is([data-entrada], [data-entrada]:not(h1), [data-abertura-foto]) { animation-play-state: paused; }
+@keyframes tracar { to { stroke-dashoffset: 0; } }
+@keyframes preencher { to { fill-opacity: 1; stroke-opacity: 0; } }
+@keyframes estender { from { transform: scaleX(0); opacity: 0; } }
+@keyframes revelar-nome { from { opacity: 0; letter-spacing: 0.7em; margin-right: -0.7em; } }
+@keyframes desistir { to { visibility: hidden; } }
 
 .lightbox {
   width: 100vw;
@@ -95,5 +143,6 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .cortina { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

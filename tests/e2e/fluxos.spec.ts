@@ -101,3 +101,15 @@ test('todas as fotos carregam, sem o otimizador da hospedagem', async ({ page, r
     expect((await request.head(u)).status(), u).toBe(200)
   }
 })
+
+test('pré-carregamento aparece e sai sozinho', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'commit' })
+  await expect(page.getByTestId('cortina')).toBeVisible()
+  await expect(page.getByTestId('cortina')).toHaveCount(0, { timeout: 9000 })
+})
+
+test('com movimento reduzido não há pré-carregamento', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.getByTestId('cortina')).toBeHidden()
+})
