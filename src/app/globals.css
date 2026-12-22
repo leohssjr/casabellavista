@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-papel: #f9f4f0;
+  --color-tinta: #2b1f0d;
+  --color-areia: #e4d8c8;
+  --color-madeira: #8a4f2a;
+  --color-mata: #23382c;
+  --color-mar: #1f4f5c;
+  --color-mar-escuro: #153a44;
+  --font-serif: var(--fonte-boska), 'Didot', Georgia, serif;
+  --font-sans: var(--fonte-jost), system-ui, sans-serif;
+}
+
+/* Uma grade só: largura, margem lateral, respiro entre seções e vão entre fotos. */
+:root {
+  --largura: 85rem;
+  --margem: clamp(1.25rem, 4vw, 3.5rem);
+  --secao: clamp(5rem, 10vw, 9.5rem);
+  --vao: clamp(0.5rem, 1.1vw, 1rem);
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-papel); color: var(--color-tinta); font-family: var(--font-sans); overflow-x: clip; }
+::selection { background: var(--color-mar); color: var(--color-papel); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+section[id] { scroll-margin-top: 4.5rem; }
+
+@utility caixa {
+  width: 100%;
+  max-width: calc(var(--largura) + 2 * var(--margem));
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+@utility respiro { padding-block: var(--secao); }
+@utility grade12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--vao);
+  row-gap: 2.5rem;
+  @media (width >= 64rem) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+@utility titulo {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility texto {
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+/*
+  Linha justificada: cada foto cresce na proporção da própria largura/altura (--r),
+  então todas as fotos da linha têm a mesma altura e as bordas coincidem.
+  No celular, a horizontal ocupa a linha e as verticais dividem em pares.
+*/
+.linhas { display: flex; flex-direction: column; gap: var(--vao); }
+.linha { display: flex; flex-wrap: wrap; gap: var(--vao); }
+.linha > * { aspect-ratio: var(--r); min-width: 0; flex: 1 1 100%; }
+.linha > [data-forma='v'] { flex-basis: calc(50% - var(--vao)); }
+@media (width >= 48rem) {
+  .linha { flex-wrap: nowrap; }
+  .linha > *, .linha > [data-forma='v'] { flex: calc(var(--r) * 100) 1 0%; }
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #17110a;
+  color: var(--color-papel);
+}
+.lightbox[open] { animation: surgir 0.35s ease both; }
+.lightbox-img { animation: surgir 0.45s ease both; }
+@keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
+html:has(dialog[open]) { overflow: hidden; }
+
+/* Entrada da abertura: só transform no título, para ele contar no primeiro desenho. */
+[data-entrada] { animation: subir 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-entrada]:not(h1) { animation: subir 1.1s cubic-bezier(0.16, 1, 0.3, 1) both, surgir 1.1s ease both; animation-delay: 0.15s; }
+[data-abertura-foto] { animation: aproximar 2.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes subir { from { transform: translateY(28px); } }
+@keyframes aproximar { from { transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
