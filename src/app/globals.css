@@ -22,7 +22,7 @@
   --vao: clamp(0.5rem, 1.1vw, 1rem);
 }
 
-html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html { scroll-behavior: smooth; }
 body { background: var(--color-papel); color: var(--color-tinta); font-family: var(--font-sans); overflow-x: clip; }
 ::selection { background: var(--color-mar); color: var(--color-papel); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

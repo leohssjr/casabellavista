@@ -24,7 +24,7 @@ export function Abertura() {
         <img {...celular} alt={larga.alt} className="size-full object-cover" />
       </picture>
       {/* no celular a foto tem céu claro atrás do título: o véu sobe mais */}
-      <div className="absolute inset-0 bg-gradient-to-t from-noite/95 via-noite/70 via-55% to-noite/15 lg:from-noite/90 lg:via-noite/35 lg:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-noite/85 via-noite/60 via-55% to-noite/20 lg:from-noite/90 lg:via-noite/35 lg:to-transparent" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-noite/75 to-transparent" />
       <div className="pointer-events-none absolute inset-4 top-[5rem] hidden border border-ouro/35 lg:block" aria-hidden />
 
