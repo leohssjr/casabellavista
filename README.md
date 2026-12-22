@@ -21,7 +21,7 @@ pnpm dev
 | `pnpm build` / `pnpm start` | build e servidor de produção |
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` | verificações |
 | `pnpm test:e2e` | testes de navegador (rode `pnpm build` antes) |
-| `pnpm midia:imagens` | recorta as fotos (use `--forcar` para refazer) |
+| `pnpm midia:imagens` | recorta as fotos e gera os tamanhos usados pelo site (use `--forcar` para refazer) |
 | `pnpm midia:og` | prévias de link e ícones |
 | `pnpm midia:logo` | vetoriza `logo.jpg` (precisa de Python com Pillow e do potrace) |
 
@@ -42,6 +42,8 @@ pnpm dev
 Toda foto sai em **3:2** ou **2:3**. Nas linhas justificadas, cada uma cresce na proporção da própria largura, então todas têm a mesma altura e as bordas coincidem. `tests/e2e/alinhamento.spec.ts` mede isso em quatro larguras de tela; rode depois de trocar fotos.
 
 Os originais ficam em `midia/originais/` (fora do git). `bash scripts/midia/baixar-airbnb.sh` baixa de novo os do anúncio.
+
+As imagens são servidas como arquivos prontos (`src/lib/loader.ts`), sem o otimizador da hospedagem, que tem cota por conta. Ao trocar uma foto, rode `pnpm midia:imagens` e faça commit dos arquivos gerados.
 
 ## Variáveis de ambiente
 

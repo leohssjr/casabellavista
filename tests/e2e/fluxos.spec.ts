@@ -89,3 +89,15 @@ test('calendário com iCal fora do ar não afirma disponibilidade', async ({ pag
   await page.goto('http://localhost:3111/#consulta')
   await expect(page.locator('[data-status="erro"]')).toBeVisible()
 })
+
+test('todas as fotos carregam, sem o otimizador da hospedagem', async ({ page, request }) => {
+  await page.goto('/galeria')
+  const urls = await page.locator('[data-moldura] img').evaluateAll((imgs) =>
+    imgs.flatMap((i) => (i as HTMLImageElement).srcset.split(', ').map((s) => s.split(' ')[0])),
+  )
+  expect(urls.length).toBeGreaterThan(100)
+  for (const u of new Set(urls)) {
+    expect(u).not.toContain('/_next/image')
+    expect((await request.head(u)).status(), u).toBe(200)
+  }
+})

@@ -2,10 +2,10 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ['image/avif', 'image/webp'],
-    qualities: [75, 85],
-    deviceSizes: [480, 640, 828, 1080, 1280, 1600, 1920, 2560],
-    localPatterns: [{ pathname: '/images/**' }],
+    loader: 'custom',
+    loaderFile: './src/lib/loader.ts',
+    deviceSizes: [480, 828, 1280, 1920, 2560],
+    imageSizes: [384],
   },
   turbopack: {
     rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } },

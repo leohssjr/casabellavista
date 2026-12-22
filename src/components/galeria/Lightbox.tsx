@@ -90,7 +90,6 @@ export function Lightbox({ fotos, indice, onMudar, onFechar, rotulo = 'Fotos da 
                 alt={m.alt}
                 fill
                 sizes="100vw"
-                quality={85}
                 placeholder="blur"
                 blurDataURL={m.blurDataURL}
                 className="lightbox-img object-contain"
@@ -130,7 +129,7 @@ export function Lightbox({ fotos, indice, onMudar, onFechar, rotulo = 'Fotos da 
           {/* pré-carrega as vizinhas */}
           <div aria-hidden className="pointer-events-none absolute size-px overflow-hidden opacity-0">
             {vizinhos.map((v) => (
-              <Image key={v} src={midia[v].src} alt="" width={midia[v].width} height={midia[v].height} sizes="100vw" quality={85} loading="eager" />
+              <Image key={v} src={midia[v].src} alt="" width={midia[v].width} height={midia[v].height} sizes="100vw" loading="eager" />
             ))}
           </div>
         </div>

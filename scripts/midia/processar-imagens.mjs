@@ -38,6 +38,13 @@ for (const f of fotos) {
     await img.webp({ quality: 80, effort: 6, smartSubsample: true }).toFile(destino)
   }
 
+  // um arquivo por largura, usados por src/lib/loader.ts
+  for (const l of [480, 828, 1280, 1920, 2560]) {
+    const variante = destino.replace(/\.webp$/, `-${l}.webp`)
+    if (forcar || !existsSync(variante))
+      await sharp(destino).resize({ width: l, withoutEnlargement: true }).webp({ quality: 76, effort: 6, smartSubsample: true }).toFile(variante)
+  }
+
   const meta = await sharp(destino).metadata()
   const blur = await sharp(destino).resize(16, 16, { fit: 'inside' }).webp({ quality: 40 }).toBuffer()
   saida[f.id] = {

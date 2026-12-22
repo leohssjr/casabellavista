@@ -13,7 +13,7 @@ const dados = [
 export function Abertura() {
   const larga = midia['piscina-mata-e-mar']
   const alta = midia['espreguicadeira-e-oceano']
-  const comum = { alt: larga.alt, sizes: '100vw', quality: 85, fetchPriority: 'high' as const, loading: 'eager' as const }
+  const comum = { alt: larga.alt, sizes: '100vw', fetchPriority: 'high' as const, loading: 'eager' as const }
   const { props: desktop } = getImageProps({ ...comum, src: larga.src, width: larga.width, height: larga.height })
   const { props: celular } = getImageProps({ ...comum, src: alta.src, width: alta.width, height: alta.height })
 
